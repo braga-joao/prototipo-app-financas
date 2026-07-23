@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NeoPoupa — Finanças pessoais</title>
+  <meta name="description" content="Organize suas economias, converse com a Maela e acompanhe suas metas." />
+
+  <!-- Fontes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="css/style.css" />
+
+  <!--
+    SCRIPT DO GOOGLE ADSENSE
+    ------------------------------------------------------------------
+    Este <script> só deve ser preenchido com o Publisher ID real quando
+    o cliente enviar. Enquanto isso, ele fica comentado para não gerar
+    erros no console (o AdSense rejeita a tag se o client id for falso).
+
+    Quando tiver o Publisher ID, descomente a linha abaixo e troque
+    "ca-pub-XXXXXXXXXXXXXXXX" pelo valor real (o mesmo definido em
+    js/config.js -> CONFIG.ADSENSE.PUBLISHER_ID).
+  -->
+  <!--
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX"
+    crossorigin="anonymous"></script>
+  -->
+</head>
+<body>
+  <div id="app">
+
+    <!-- SIDEBAR (desktop) — navegação principal -->
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span class="brand-name">NeoPoupa</span>
+      </div>
+
+      <nav>
+        <ul class="nav-list" id="sidebarNav">
+          <li>
+            <button class="nav-item active" data-view="dashboard">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="12" width="4" height="8" rx="1"/><rect x="10" y="7" width="4" height="13" rx="1"/><rect x="17" y="3" width="4" height="17" rx="1"/></svg>
+              Dashboard
+            </button>
+          </li>
+          <li>
+            <button class="nav-item" data-view="maela">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+              Meu Bot (Maela)
+            </button>
+          </li>
+          <li>
+            <button class="nav-item" data-view="cofre">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="6" width="20" height="14" rx="2"/><path d="M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><circle cx="12" cy="13" r="2.2"/></svg>
+              Meu Cofre
+            </button>
+          </li>
+          <li>
+            <button class="nav-item" data-view="planos">
+              <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>
+              Planos
+            </button>
+          </li>
+        </ul>
+      </nav>
+
+      <p class="sidebar-footer">NeoPoupa • protótipo v0.1</p>
+    </aside>
+
+    <!-- COLUNA PRINCIPAL -->
+    <div class="main-col">
+
+      <!-- Topbar só aparece no mobile -->
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-dot"></span>
+          <span class="brand-name">NeoPoupa</span>
+        </div>
+      </header>
+
+      <!-- VIEW: DASHBOARD -->
+      <section class="view active" data-view="dashboard" id="view-dashboard">
+        <div class="view-header">
+          <h1 class="view-title">Seu resumo financeiro</h1>
+          <p class="view-subtitle">Acompanhe sua economia de forma simples.</p>
+        </div>
+
+        <div class="summary-grid" id="summaryGrid">
+          <!-- Cards preenchidos via js/dashboard.js -->
+        </div>
+
+        <div class="card chart-card">
+          <div class="chart-card-head">
+            <h3>Economia nos últimos meses</h3>
+            <span>dados ilustrativos</span>
+          </div>
+          <canvas id="economyChart"></canvas>
+        </div>
+
+        <!-- Bloco de anúncio (AdSense) — ver js/adsense.js -->
+        <div class="ad-slot" id="adSlotDashboard"></div>
+
+        <div class="card">
+          <div class="chart-card-head">
+            <h3>Meta principal</h3>
+            <span id="metaPercentLabel">0%</span>
+          </div>
+          <div class="goal-preview">
+            <div class="goal-preview-top">
+              <span id="metaNomeLabel">—</span>
+              <span class="tabular" id="metaValoresLabel">R$ 0 / R$ 0</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="metaProgressFill" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW: MAELA (CHAT) -->
+      <section class="view" data-view="maela" id="view-maela">
+        <div class="view-header">
+          <h1 class="view-title">Meu Bot — Maela</h1>
+          <p class="view-subtitle">Tire dúvidas rápidas sobre economia e organização financeira.</p>
+        </div>
+
+        <div class="chat-shell">
+          <div class="chat-messages" id="chatMessages">
+            <!-- Mensagens injetadas via js/gemini.js -->
+          </div>
+          <form class="chat-input-row" id="chatForm" autocomplete="off">
+            <input
+              type="text"
+              id="chatInput"
+              placeholder="Pergunte algo pra Maela..."
+              maxlength="500"
+              required
+            />
+            <button type="submit" class="btn-send" id="chatSendBtn">Enviar</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- VIEW: COFRE (METAS)-->
+      <section class="view" data-view="cofre" id="view-cofre">
+        <div class="view-header">
+          <h1 class="view-title">Meu Cofre</h1>
+          <p class="view-subtitle">Crie e acompanhe suas metas de economia.</p>
+        </div>
+
+        <div class="cofre-add-row">
+          <button class="btn-primary" id="btnNovaMeta">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+            Nova meta
+          </button>
+        </div>
+
+        <div class="goals-grid" id="goalsGrid">
+          <!-- Cards de meta injetados via js/cofre.js -->
+        </div>
+      </section>
+
+      <!-- VIEW: PLANOS -->
+      <section class="view" data-view="planos" id="view-planos">
+        <div class="view-header">
+          <h1 class="view-title">Planos & Assinatura</h1>
+          <p class="view-subtitle">Desbloqueie recursos extras no plano Premium.</p>
+        </div>
+
+        <div class="plans-grid">
+          <div class="plan-card">
+            <div class="plan-name">Gratuito</div>
+            <div class="plan-price">R$ 0<span> /mês</span></div>
+            <ul class="plan-features">
+              <li class="on"><span class="tick">✓</span> Dashboard de economia</li>
+              <li class="on"><span class="tick">✓</span> Até 2 metas no Cofre</li>
+              <li><span class="tick">–</span> Chat ilimitado com a Maela</li>
+              <li><span class="tick">–</span> Sem anúncios</li>
+            </ul>
+            <button class="btn-secondary" disabled>Plano atual</button>
+          </div>
+
+          <div class="plan-card premium">
+            <span class="plan-badge">RECOMENDADO</span>
+            <div class="plan-name">Premium</div>
+            <div class="plan-price">R$ 19,90<span> /mês</span></div>
+            <ul class="plan-features">
+              <li class="on"><span class="tick">✓</span> Dashboard de economia</li>
+              <li class="on"><span class="tick">✓</span> Metas ilimitadas no Cofre</li>
+              <li class="on"><span class="tick">✓</span> Chat ilimitado com a Maela</li>
+              <li class="on"><span class="tick">✓</span> Experiência sem anúncios</li>
+            </ul>
+            <button class="btn-primary" id="btnAssinarPremium">Assinar Premium</button>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- BOTTOM NAV (mobil -->
+  <nav class="bottom-nav" id="bottomNav">
+    <button class="bottom-nav-item active" data-view="dashboard">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="12" width="4" height="8" rx="1"/><rect x="10" y="7" width="4" height="13" rx="1"/><rect x="17" y="3" width="4" height="17" rx="1"/></svg>
+      Início
+    </button>
+    <button class="bottom-nav-item" data-view="maela">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+      Maela
+    </button>
+    <button class="bottom-nav-item" data-view="cofre">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="6" width="20" height="14" rx="2"/><path d="M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><circle cx="12" cy="13" r="2.2"/></svg>
+      Cofre
+    </button>
+    <button class="bottom-nav-item" data-view="planos">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>
+      Planos
+    </button>
+  </nav>
+
+  <!-- MODAL — Nova meta (Cofre) -->
+  <div class="modal-overlay" id="modalNovaMeta">
+    <div class="modal-box">
+      <h3>Nova meta</h3>
+      <form id="formNovaMeta">
+        <div class="field">
+          <label for="metaNome">Nome da meta</label>
+          <input type="text" id="metaNome" placeholder="Ex: Viagem, Reserva..." required maxlength="40" />
+        </div>
+        <div class="field">
+          <label for="metaValorAlvo">Valor alvo (R$)</label>
+          <input type="number" id="metaValorAlvo" placeholder="0,00" min="1" step="0.01" required />
+        </div>
+        <div class="field">
+          <label for="metaValorAtual">Valor já guardado (R$)</label>
+          <input type="number" id="metaValorAtual" placeholder="0,00" min="0" step="0.01" value="0" />
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn-secondary" id="btnCancelarMeta">Cancelar</button>
+          <button type="submit" class="btn-primary">Salvar meta</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- SCRIPTS
+       A ordem importa: config antes de tudo, app.js por último. -->
+  <script src="js/config.js"></script>
+  <script src="js/adsense.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/gemini.js"></script>
+  <script src="js/cofre.js"></script>
+  <script src="js/planos.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
